@@ -1,0 +1,51 @@
+QUANTITYORDERED YTD
+
+IF(
+	ISFILTERED('Sheet1'[ORDERDATETIME]),
+	ERROR("Time intelligence quick measures can only be grouped or filtered by the Power BI-provided date hierarchy or primary date column."),
+	TOTALYTD(SUM('Sheet1'[QUANTITYORDERED]), 'Sheet1'[ORDERDATETIME].[Date])
+)
+--------------------------------
+QUANTITYORDERED YTD 2
+
+IF(
+	ISFILTERED('Sheet1'[ORDERDATETIME]),
+	ERROR("Time intelligence quick measures can only be grouped or filtered by the Power BI-provided date hierarchy or primary date column."),
+	TOTALYTD(SUM('Sheet1'[QUANTITYORDERED]), 'Sheet1'[ORDERDATETIME].[Date])
+)
+--------------------------------
+QUANTITYORDERED MoM%
+
+IF(
+	ISFILTERED('Sheet1'[ORDERDATETIME]),
+	ERROR("Time intelligence quick measures can only be grouped or filtered by the Power BI-provided date hierarchy or primary date column."),
+	VAR __PREV_MONTH =
+		CALCULATE(
+			SUM('Sheet1'[QUANTITYORDERED]),
+			DATEADD('Sheet1'[ORDERDATETIME].[Date], -1, MONTH)
+		)
+	RETURN
+		DIVIDE(SUM('Sheet1'[QUANTITYORDERED]) - __PREV_MONTH, __PREV_MONTH)
+)
+--------------------------------
+sum1_sales
+CALCULATE(sum(Sheet1[QUANTITYORDERED]),Sheet1[PRODUCTLINE]="Motorcycles",Sheet1[COUNTRY]="USA")
+--------------------------------
+Weekday_Weekend_check
+
+--------------------------------
+Sum_quantityordered_measure
+CALCULATE(SUM(Sheet1[QUANTITYORDERED]),Sheet1[Weekdayorweekend_check]="Weekend")
+--------------------------------
+Total Revenue
+SUMX(Sheet1,Sheet1[QUANTITYORDERED]*Sheet1[PRICEEACH])
+--------------------------------
+Total Orders
+COUNT(Sheet1[ORDERNUMBER])
+--------------------------------
+Total Quantity
+SUM(Sheet1[QUANTITYORDERED])
+--------------------------------
+Avg Order Value
+DIVIDE([Total Revenue],[Total Orders])
+--------------------------------
